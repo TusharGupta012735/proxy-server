@@ -1,5 +1,9 @@
 #!/usr/bin/env node
 import yargs from "yargs";
+import dotenv from "dotenv"
+
+dotenv.config();
+
 import { hideBin } from "yargs/helpers";
 import {startServer} from "./server.js"
 
@@ -13,12 +17,13 @@ yargs(hideBin(process.argv))
           type: "number",
           alias: "p",
           description: "Port to run the server on",
-          default: 8080,
+          default: Number(process.env.SERVER_PORT),
         })
         .option("origin", {
           type: "string",
           alias: "o",
           description: "Target server to proxy to",
+          default: process.env.ORIGIN_URL,
         });
     },
     (argv) => {

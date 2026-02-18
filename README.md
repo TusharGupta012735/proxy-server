@@ -1,3 +1,6 @@
+Project URL :
+https://roadmap.sh/projects/caching-server
+
 # Proxy Web Server with Caching
 
 A high-performance **HTTP caching proxy server** built with TypeScript and Express.js. This server acts as an intermediary that forwards HTTP requests to a target origin server while intelligently caching responses using Redis for improved performance and reduced latency.
@@ -75,10 +78,6 @@ REDIS_PORT=6379
 # Server Configuration
 SERVER_PORT=3000
 ORIGIN_URL=https://api.example.com
-
-# Logging
-VERBOSE=true
-```
 
 **Environment Variables Explained:**
 
@@ -177,7 +176,7 @@ Responsibilities:
 **Example Usage:**
 
 ```bash
-npm run dev -- serve -p 3000 -o https://example.com -v
+npx tsx src/cli.ts serve -p 5000 -o http://dummyjson.com -v   
 ```
 
 #### `src/server.ts` - Express Server Setup
